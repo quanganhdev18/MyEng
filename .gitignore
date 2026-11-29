@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.work/
+src/data/bank.generated.json
+playwright-report/
+test-results/
+*.local
