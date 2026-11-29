@@ -30,7 +30,7 @@ export function Home({ bank, study, start, setSettings }: Props) {
       <header className="page-header">
         <div>
           <h1>Lộ trình luyện tập</h1>
-          <p>Học tiếng Anh từ A1 đến B2 qua 10 bài theo chủ điểm.</p>
+          <p>Luyện giao tiếp B1–B2 qua các tình huống đời sống và công việc.</p>
         </div>
         <details className="settings">
           <summary><span aria-hidden="true">⚙</span> Tùy chọn</summary>

@@ -25,11 +25,13 @@ test('hoàn thành 20 câu qua bàn phím và tiếp tục đúng vị trí sau 
   const feedback = page.locator('.feedback')
   for (const [index, question] of questions.entries()) {
     await expect(page.getByText(`Câu ${index + 1}/20`, { exact: true })).toBeVisible()
-    if (question.type === 'reading') await expect(page.getByText('Meet Minh', { exact: true })).toBeVisible()
-    const answers = index === 1 ? ['A'] : question.answers
+    if (question.type === 'reading') await expect(page.getByText('A change of plans', { exact: true })).toBeVisible()
+    const answers = index === 1
+      ? [question.options.find(option => !question.answers.includes(option.key))!.key]
+      : question.answers
     for (const answer of answers) await page.keyboard.press(answer)
     if (question.type === 'multi') {
-      if (index === 11) {
+      if (index === 9) {
         await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(answers.length)
         await page.reload()
         await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(answers.length)
@@ -68,12 +70,12 @@ for (const width of [360, 1280]) {
     expect(await noOverflow()).toBe(true)
     await page.getByRole('button', { name: 'B2', exact: true }).click()
     await page.getByRole('combobox', { name: 'Lọc theo dạng câu hỏi' }).selectOption('reading')
-    await expect(page.locator('.lesson-card')).toHaveCount(1)
+    await expect(page.locator('.lesson-card')).toHaveCount(5)
     await page.getByRole('button', { name: 'Bắt đầu bài 10' }).click()
     await expect(page.getByText('Câu 1/3', { exact: true })).toBeVisible()
-    await expect(page.getByText('A greener tour', { exact: true })).toBeVisible()
+    await expect(page.getByText('A pilot before a rollout', { exact: true })).toBeVisible()
     await page.getByText('Đoạn đọc', { exact: true }).click()
-    await expect(page.getByText('A greener tour', { exact: true })).toBeHidden()
+    await expect(page.getByText('A pilot before a rollout', { exact: true })).toBeHidden()
     await page.getByText('Đoạn đọc', { exact: true }).click()
     await page.getByRole('button', { name: 'Đánh dấu', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Đã đánh dấu' })).toHaveAttribute('aria-pressed', 'true')

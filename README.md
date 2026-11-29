@@ -1,6 +1,11 @@
 # MyEng
 
-Website luyện tiếng Anh cho người Việt, từ A1 đến B2. Bộ đề gồm 200 câu trong 10 bài và một câu chuyện đọc hiểu xuyên suốt.
+Website luyện giao tiếp tiếng Anh cho người Việt. Bộ đề có 100 câu B1 và 100 câu B2, chia thành 10 bài.
+
+- **B1** luyện hẹn gặp, yêu cầu hỗ trợ, cập nhật tiến độ, phỏng vấn và xử lý thay đổi khi đi lại.
+- **B2** luyện viết email, thương lượng, xử lý bất đồng, bàn giao sự cố và trình bày đề xuất.
+
+Mỗi bài có 20 câu thuộc sáu dạng. Phần đọc hiểu dùng tin nhắn, email, đoạn phỏng vấn, ghi chú cuộc họp và tài liệu công việc.
 
 ## Chạy trên máy
 
@@ -15,7 +20,7 @@ Mở địa chỉ Vite in trong terminal. MyEng lưu lượt làm hiện tại, 
 
 ## Cập nhật bộ đề
 
-Nguồn đề nằm trong [data/ngan-hang-200-cau.xlsx](data/ngan-hang-200-cau.xlsx). Chỉnh câu và đáp án trong sheet `Questions`, chỉnh bài đọc trong `Passages`, xem quy tắc soạn trong `HuongDan`. Giữ tên cột, mã bài, mã câu và thứ tự theo [BLUEPRINT](<Đặc tả/BLUEPRINT.md>). Dùng văn bản thuần cho các ô dữ liệu.
+Nguồn đề nằm trong [data/ngan-hang-200-cau.xlsx](data/ngan-hang-200-cau.xlsx). Chỉnh câu và đáp án trong sheet `Questions`, chỉnh bài đọc trong `Passages`, xem quy tắc soạn trong `HuongDan`. Giữ tên cột, mã bài, cấp độ, mã câu và thứ tự. Dùng văn bản thuần cho các ô dữ liệu.
 
 ```sh
 npm run bank

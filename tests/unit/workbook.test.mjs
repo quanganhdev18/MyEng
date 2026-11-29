@@ -11,9 +11,12 @@ describe('Đọc nguồn Excel ở bước build', () => {
   it('giữ nội dung tiếng Việt, bài học và thứ tự đoạn đọc', () => {
     const bank = compileBank(open())
     expect(bank.questions).toHaveLength(200)
-    expect(bank.lessons[0].title).toBe('Làm quen: be, đại từ, mạo từ')
+    expect(bank.lessons[0].title).toBe('Hẹn gặp và đổi lịch')
     expect(bank.questions[17].passageId).toBe('P01')
+    expect(bank.passages[0].content).toContain('\n\nMinh:')
     expect(bank.lessons.map(lesson => lesson.questionIds.length)).toEqual(Array(10).fill(20))
+    expect(bank.questions.filter(question => question.level === 'B1')).toHaveLength(100)
+    expect(bank.questions.filter(question => question.level === 'B2')).toHaveLength(100)
   })
 
   it('báo lỗi cho thiếu cột, đáp án sai, công thức và tham chiếu rỗng', () => {

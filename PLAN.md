@@ -1,9 +1,9 @@
 # Kế hoạch thực hiện MyEng
 
-Áp dụng hai tệp trong thư mục [Đặc tả](<Đặc tả/>). BLUEPRINT xác định bộ 200 câu và sáu dạng. Yêu cầu cập nhật dùng Excel để tạo đề lúc build, bỏ các thao tác nhập xuất đề trên web và bỏ Listening. Phần triển khai chuẩn bị cấu hình Vercel cho web tĩnh.
+Hai tệp trong thư mục [Đặc tả](<Đặc tả/>) xác định cấu trúc 200 câu và sáu dạng. Bản cập nhật bộ đề dùng năm bài B1 và năm bài B2, tập trung giao tiếp trong đời sống và công việc. App đọc Excel ở bước build và chạy tĩnh trên Vercel.
 
 1. Khởi tạo Vite, React, TypeScript strict và scripts kiểm thử.
-2. Soạn 10 bài, tạo Excel và xác thực các quy tắc của BLUEPRINT trong bước build.
+2. Soạn 10 bài giao tiếp B1–B2, tạo Excel và xác thực cấu trúc đề trong bước build.
 3. Chấm sáu dạng, lưu tiến độ, phục hồi lượt làm và đồng bộ thay đổi giữa tab.
 4. Hoàn thiện màn làm bài, phím tắt, phản hồi và đoạn đọc có thể thu gọn.
 5. Hoàn thiện lộ trình, bộ lọc, ôn tập và kết quả theo dạng.
