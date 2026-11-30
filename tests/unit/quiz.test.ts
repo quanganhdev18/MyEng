@@ -25,8 +25,10 @@ describe('Ngân hàng và chấm điểm', () => {
   it('chấm theo khóa gốc sau khi đổi nhãn và giữ thứ tự truefalse, error', () => {
     const question = bank.questions[ids[0]]
     const order = ['D', 'C', 'B', 'A'] satisfies Key[]
-    expect(displayOptions(question, order)[3]).toMatchObject({ key: 'A', label: 'D' })
-    expect(grade(question, [displayOptions(question, order)[3].key])).toBe(true)
+    const [correct] = question.answers
+    const shuffledAnswer = displayOptions(question, order).find(option => option.key === correct)!
+    expect(shuffledAnswer.label).not.toBe(correct)
+    expect(grade(question, [shuffledAnswer.key])).toBe(true)
     const session = createSession(bank, ids, 'Bài 1', 'L01', { shuffleQuestions: true, shuffleOptions: true })
     expect(session.ids.slice(-3)).toEqual(ids.slice(-3))
     expect(new Set(session.ids)).toEqual(new Set(ids))
@@ -38,8 +40,11 @@ describe('Ngân hàng và chấm điểm', () => {
   it('tách câu sai và câu bỏ qua trong kết quả', () => {
     const [first, second, third] = ids
     const session = createSession(bank, [first, second, third], 'Mẫu', 'mẫu', defaultSettings)
-    session.answers[first] = { picked: ['A'], correct: true, contentHash: bank.questions[first].contentHash }
-    session.answers[second] = { picked: ['A'], correct: false, contentHash: bank.questions[second].contentHash }
+    const correct = bank.questions[first]
+    const incorrect = bank.questions[second]
+    const wrong = incorrect.options.find(option => !incorrect.answers.includes(option.key))!.key
+    session.answers[first] = { picked: correct.answers, correct: true, contentHash: correct.contentHash }
+    session.answers[second] = { picked: [wrong], correct: false, contentHash: incorrect.contentHash }
     expect(summarize(session, bank)).toMatchObject({ total: 3, correct: 1, answered: 2, wrong: [second] })
   })
 })

@@ -14,16 +14,16 @@ const questionColumns = [
 const passageColumns = ['passage_id', 'title', 'content']
 const typeCounts = { single: 5, cloze: 5, error: 3, multi: 2, truefalse: 2, reading: 3 }
 const curriculum = [
-  ['B1', 'Hẹn gặp và đổi lịch', 95, 140],
-  ['B1', 'Yêu cầu hỗ trợ và đổi trả', 95, 140],
-  ['B1', 'Cập nhật tiến độ và phối hợp nhóm', 95, 140],
-  ['B1', 'Phỏng vấn và kể kinh nghiệm', 95, 140],
-  ['B1', 'Đi lại và xử lý thay đổi', 95, 140],
-  ['B2', 'Viết email và điều chỉnh giọng điệu', 140, 210],
-  ['B2', 'Thương lượng phạm vi và thời hạn', 140, 210],
-  ['B2', 'Phản hồi và xử lý bất đồng', 140, 210],
-  ['B2', 'Báo cáo sự cố và bàn giao', 140, 210],
-  ['B2', 'Ra quyết định và trình bày đề xuất', 140, 210],
+  ['A2', 'Giới thiệu công việc và lịch dạy', 50, 75],
+  ['A2', 'Hướng dẫn học sinh làm bài', 50, 75],
+  ['A2', 'Giải thích phân số và hình học', 55, 80],
+  ['A2', 'Giao bài trực tuyến và xử lý lỗi', 55, 80],
+  ['A2', 'Hẹn họp và chia sẻ tài liệu', 60, 85],
+  ['A2', 'Thử công cụ và hỏi ý kiến học sinh', 60, 85],
+  ['B1', 'Dự giờ và phỏng vấn ngắn', 75, 105],
+  ['B1', 'Đọc bài báo và viết email cho người hướng dẫn', 75, 105],
+  ['B1', 'Mô tả kết quả và phản hồi', 80, 110],
+  ['B1', 'Trình bày và đề xuất bước tiếp theo', 80, 110],
 ]
 const twoDigits = number => String(number).padStart(2, '0')
 

@@ -1,5 +1,5 @@
 export const questionTypes = ['single', 'cloze', 'error', 'multi', 'truefalse', 'reading'] as const
-export const levels = ['B1', 'B2'] as const
+export const levels = ['A2', 'B1'] as const
 export const keys = ['A', 'B', 'C', 'D', 'E', 'F'] as const
 
 export type QuestionType = typeof questionTypes[number]

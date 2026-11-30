@@ -25,7 +25,7 @@ test('hoàn thành 20 câu qua bàn phím và tiếp tục đúng vị trí sau 
   const feedback = page.locator('.feedback')
   for (const [index, question] of questions.entries()) {
     await expect(page.getByText(`Câu ${index + 1}/20`, { exact: true })).toBeVisible()
-    if (question.type === 'reading') await expect(page.getByText('A change of plans', { exact: true })).toBeVisible()
+    if (question.type === 'reading') await expect(page.getByText('A new teacher in the group', { exact: true })).toBeVisible()
     const answers = index === 1
       ? [question.options.find(option => !question.answers.includes(option.key))!.key]
       : question.answers
@@ -68,18 +68,19 @@ for (const width of [360, 1280]) {
     await expect(page.getByRole('heading', { name: 'Lộ trình luyện tập' })).toBeVisible()
     const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
     expect(await noOverflow()).toBe(true)
-    await page.getByRole('button', { name: 'B2', exact: true }).click()
+    await page.getByRole('button', { name: 'B1', exact: true }).click()
     await page.getByRole('combobox', { name: 'Lọc theo dạng câu hỏi' }).selectOption('reading')
-    await expect(page.locator('.lesson-card')).toHaveCount(5)
+    await expect(page.locator('.lesson-card')).toHaveCount(4)
     await page.getByRole('button', { name: 'Bắt đầu bài 10' }).click()
     await expect(page.getByText('Câu 1/3', { exact: true })).toBeVisible()
-    await expect(page.getByText('A pilot before a rollout', { exact: true })).toBeVisible()
+    const passage = page.getByText('A plan for the next trial', { exact: true })
+    await expect(passage).toBeVisible()
     await page.getByText('Đoạn đọc', { exact: true }).click()
-    await expect(page.getByText('A pilot before a rollout', { exact: true })).toBeHidden()
+    await expect(passage).toBeHidden()
     await page.getByText('Đoạn đọc', { exact: true }).click()
     await page.getByRole('button', { name: 'Đánh dấu', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Đã đánh dấu' })).toHaveAttribute('aria-pressed', 'true')
-    await page.getByRole('radio').first().click()
+    await page.getByRole('radio', { name: /A short example\./ }).click()
     await expect(page.locator('.feedback')).toContainText('✓ Đúng')
     expect(await noOverflow()).toBe(true)
     await page.getByRole('link', { name: 'Thoát bài' }).click()
@@ -97,7 +98,7 @@ test('lưu câu trả lời và đánh dấu từ hai tab', async ({ context, pa
   await other.goto('/#/quiz')
   await expect(other.getByText('Câu 1/20', { exact: true })).toBeVisible()
   await Promise.all([
-    page.keyboard.press('A'),
+    page.keyboard.press(bankQuestions[0].answers[0]),
     other.getByRole('button', { name: 'Đánh dấu', exact: true }).click(),
   ])
   for (const tab of [page, other]) {

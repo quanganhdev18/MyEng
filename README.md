@@ -1,11 +1,11 @@
 # MyEng
 
-Website luyện giao tiếp tiếng Anh cho người Việt. Bộ đề có 100 câu B1 và 100 câu B2, chia thành 10 bài.
+Website luyện tiếng Anh cho giáo viên Toán THCS đang làm nghiên cứu sinh về giáo dục số. Bộ đề có 120 câu A2 và 80 câu đầu B1, chia thành 10 bài.
 
-- **B1** luyện hẹn gặp, yêu cầu hỗ trợ, cập nhật tiến độ, phỏng vấn và xử lý thay đổi khi đi lại.
-- **B2** luyện viết email, thương lượng, xử lý bất đồng, bàn giao sự cố và trình bày đề xuất.
+- **A2** luyện giới thiệu công việc, hướng dẫn lớp, giải thích Toán, giao bài trực tuyến, hẹn họp và hỏi ý kiến học sinh.
+- **Đầu B1** luyện dự giờ, phỏng vấn ngắn, đọc bài báo, trao đổi với người hướng dẫn, mô tả kết quả và trình bày đề xuất.
 
-Mỗi bài có 20 câu thuộc sáu dạng. Phần đọc hiểu dùng tin nhắn, email, đoạn phỏng vấn, ghi chú cuộc họp và tài liệu công việc.
+Mỗi bài có 20 câu thuộc sáu dạng và một đoạn đọc 50–110 từ. Câu hỏi có giải thích và cách làm bằng tiếng Việt.
 
 ## Chạy trên máy
 

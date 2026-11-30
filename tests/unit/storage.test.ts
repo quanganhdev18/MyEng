@@ -17,11 +17,11 @@ describe('Lưu tiến độ', () => {
     const store = createStudyStore(bank, access)
     const lesson = bank.lessons[0]
     const id = lesson.questionIds[0]
-    const contentHash = bank.questions[id].contentHash
+    const { answers, contentHash } = bank.questions[id]
     const session = createSession(bank, lesson.questionIds, lesson.title, lesson.id, defaultSettings)
-    session.answers[id] = { picked: ['A'], correct: true, contentHash }
+    session.answers[id] = { picked: answers, correct: true, contentHash }
     store.update(study => ({ ...study, session, progress: {
-      [id]: { attempts: 1, correct: 1, lastCorrect: true, lastAnswer: ['A'], lastAt: 1, flagged: true, contentHash },
+      [id]: { attempts: 1, correct: 1, lastCorrect: true, lastAnswer: answers, lastAt: 1, flagged: true, contentHash },
     } }))
     expect(createStudyStore(bank, access).getSnapshot().study).toEqual(store.getSnapshot().study)
     const updatedBank = { ...bank, questions: { ...bank.questions, [id]: { ...bank.questions[id], contentHash: 'new' } } }
